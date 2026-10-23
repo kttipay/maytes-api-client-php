@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **currency** | **string** |  |
 **service_fee** | [**\MaytesApiClient\Model\Fee**](Fee.md) |  |
 **refunded_amount** | **int** |  |
+**remaining_amount** | **int** |  |
 **merchant_processor_fee** | **int** |  |
 **merchant_service_fee** | **int** |  |
 **last_refund_at** | **\DateTime** |  |

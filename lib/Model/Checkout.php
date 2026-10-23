@@ -70,6 +70,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'currency' => 'string',
         'service_fee' => '\MaytesApiClient\Model\Fee',
         'refunded_amount' => 'int',
+        'remaining_amount' => 'int',
         'merchant_processor_fee' => 'int',
         'merchant_service_fee' => 'int',
         'last_refund_at' => '\DateTime'
@@ -96,6 +97,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'currency' => null,
         'service_fee' => null,
         'refunded_amount' => null,
+        'remaining_amount' => null,
         'merchant_processor_fee' => null,
         'merchant_service_fee' => null,
         'last_refund_at' => 'date-time'
@@ -120,6 +122,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'currency' => false,
         'service_fee' => false,
         'refunded_amount' => false,
+        'remaining_amount' => false,
         'merchant_processor_fee' => false,
         'merchant_service_fee' => false,
         'last_refund_at' => true
@@ -224,6 +227,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'currency' => 'currency',
         'service_fee' => 'service_fee',
         'refunded_amount' => 'refunded_amount',
+        'remaining_amount' => 'remaining_amount',
         'merchant_processor_fee' => 'merchant_processor_fee',
         'merchant_service_fee' => 'merchant_service_fee',
         'last_refund_at' => 'last_refund_at'
@@ -248,6 +252,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'currency' => 'setCurrency',
         'service_fee' => 'setServiceFee',
         'refunded_amount' => 'setRefundedAmount',
+        'remaining_amount' => 'setRemainingAmount',
         'merchant_processor_fee' => 'setMerchantProcessorFee',
         'merchant_service_fee' => 'setMerchantServiceFee',
         'last_refund_at' => 'setLastRefundAt'
@@ -272,6 +277,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'currency' => 'getCurrency',
         'service_fee' => 'getServiceFee',
         'refunded_amount' => 'getRefundedAmount',
+        'remaining_amount' => 'getRemainingAmount',
         'merchant_processor_fee' => 'getMerchantProcessorFee',
         'merchant_service_fee' => 'getMerchantServiceFee',
         'last_refund_at' => 'getLastRefundAt'
@@ -347,6 +353,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('service_fee', $data ?? [], null);
         $this->setIfExists('refunded_amount', $data ?? [], null);
+        $this->setIfExists('remaining_amount', $data ?? [], null);
         $this->setIfExists('merchant_processor_fee', $data ?? [], null);
         $this->setIfExists('merchant_service_fee', $data ?? [], null);
         $this->setIfExists('last_refund_at', $data ?? [], null);
@@ -420,6 +427,13 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if (($this->container['refunded_amount'] < 0)) {
             $invalidProperties[] = "invalid value for 'refunded_amount', must be bigger than or equal to 0.";
+        }
+
+        if ($this->container['remaining_amount'] === null) {
+            $invalidProperties[] = "'remaining_amount' can't be null";
+        }
+        if (($this->container['remaining_amount'] < 0)) {
+            $invalidProperties[] = "invalid value for 'remaining_amount', must be bigger than or equal to 0.";
         }
 
         if ($this->container['merchant_processor_fee'] === null) {
@@ -848,6 +862,38 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['refunded_amount'] = $refunded_amount;
+
+        return $this;
+    }
+
+    /**
+     * Gets remaining_amount
+     *
+     * @return int
+     */
+    public function getRemainingAmount()
+    {
+        return $this->container['remaining_amount'];
+    }
+
+    /**
+     * Sets remaining_amount
+     *
+     * @param int $remaining_amount remaining_amount
+     *
+     * @return self
+     */
+    public function setRemainingAmount($remaining_amount)
+    {
+        if (is_null($remaining_amount)) {
+            throw new \InvalidArgumentException('non-nullable remaining_amount cannot be null');
+        }
+
+        if (($remaining_amount < 0)) {
+            throw new \InvalidArgumentException('invalid value for $remaining_amount when calling Checkout., must be bigger than or equal to 0.');
+        }
+
+        $this->container['remaining_amount'] = $remaining_amount;
 
         return $this;
     }

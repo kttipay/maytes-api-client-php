@@ -197,6 +197,15 @@ class CheckoutTest extends TestCase
     }
 
     /**
+     * Test attribute "remaining_amount"
+     */
+    public function testPropertyRemainingAmount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "merchant_processor_fee"
      */
     public function testPropertyMerchantProcessorFee()
