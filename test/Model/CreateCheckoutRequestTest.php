@@ -204,4 +204,13 @@ class CreateCheckoutRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "friends"
+     */
+    public function testPropertyFriends()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

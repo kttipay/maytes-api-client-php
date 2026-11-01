@@ -247,6 +247,7 @@ class CreateCheckout422Response implements ModelInterface, ArrayAccess, \JsonSer
     }
 
     public const CODE_INVALID_AMOUNT = 'invalid_amount';
+    public const CODE_INVALID_FRIENDS = 'invalid_friends';
     public const CODE_AMOUNT_BELOW_MINIMUM = 'amount_below_minimum';
     public const CODE_INVALID_AMOUNT_ARITHMETIC = 'invalid_amount_arithmetic';
     public const CODE_CURRENCY_NOT_SUPPORTED = 'currency_not_supported';
@@ -262,6 +263,7 @@ class CreateCheckout422Response implements ModelInterface, ArrayAccess, \JsonSer
     {
         return [
             self::CODE_INVALID_AMOUNT,
+            self::CODE_INVALID_FRIENDS,
             self::CODE_AMOUNT_BELOW_MINIMUM,
             self::CODE_INVALID_AMOUNT_ARITHMETIC,
             self::CODE_CURRENCY_NOT_SUPPORTED,

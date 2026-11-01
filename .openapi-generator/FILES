@@ -18,6 +18,9 @@ docs/Model/CheckoutCaptured.md
 docs/Model/CheckoutCreated.md
 docs/Model/CheckoutDiscount.md
 docs/Model/CheckoutFee.md
+docs/Model/CheckoutFriend.md
+docs/Model/CheckoutFriendItem.md
+docs/Model/CheckoutFriends.md
 docs/Model/CreateCheckout401Response.md
 docs/Model/CreateCheckout409Response.md
 docs/Model/CreateCheckout422Response.md
@@ -72,6 +75,9 @@ lib/Model/CheckoutCaptured.php
 lib/Model/CheckoutCreated.php
 lib/Model/CheckoutDiscount.php
 lib/Model/CheckoutFee.php
+lib/Model/CheckoutFriend.php
+lib/Model/CheckoutFriendItem.php
+lib/Model/CheckoutFriends.php
 lib/Model/CreateCheckout401Response.php
 lib/Model/CreateCheckout409Response.php
 lib/Model/CreateCheckout422Response.php
@@ -123,6 +129,9 @@ test/Model/CheckoutCapturedTest.php
 test/Model/CheckoutCreatedTest.php
 test/Model/CheckoutDiscountTest.php
 test/Model/CheckoutFeeTest.php
+test/Model/CheckoutFriendItemTest.php
+test/Model/CheckoutFriendTest.php
+test/Model/CheckoutFriendsTest.php
 test/Model/CheckoutTest.php
 test/Model/CreateCheckout401ResponseTest.php
 test/Model/CreateCheckout409ResponseTest.php

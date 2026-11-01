@@ -70,7 +70,8 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'shipping_amount' => 'int',
         'customer_data' => '\MaytesApiClient\Model\CustomerData',
         'metadata' => 'array<string,mixed>',
-        'allocation_model' => 'string'
+        'allocation_model' => 'string',
+        'friends' => '\MaytesApiClient\Model\CheckoutFriends'
     ];
 
     /**
@@ -94,7 +95,8 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'shipping_amount' => null,
         'customer_data' => null,
         'metadata' => null,
-        'allocation_model' => null
+        'allocation_model' => null,
+        'friends' => null
     ];
 
     /**
@@ -116,7 +118,8 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'shipping_amount' => true,
         'customer_data' => true,
         'metadata' => true,
-        'allocation_model' => true
+        'allocation_model' => true,
+        'friends' => true
     ];
 
     /**
@@ -218,7 +221,8 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'shipping_amount' => 'shipping_amount',
         'customer_data' => 'customer_data',
         'metadata' => 'metadata',
-        'allocation_model' => 'allocation_model'
+        'allocation_model' => 'allocation_model',
+        'friends' => 'friends'
     ];
 
     /**
@@ -240,7 +244,8 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'shipping_amount' => 'setShippingAmount',
         'customer_data' => 'setCustomerData',
         'metadata' => 'setMetadata',
-        'allocation_model' => 'setAllocationModel'
+        'allocation_model' => 'setAllocationModel',
+        'friends' => 'setFriends'
     ];
 
     /**
@@ -262,7 +267,8 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'shipping_amount' => 'getShippingAmount',
         'customer_data' => 'getCustomerData',
         'metadata' => 'getMetadata',
-        'allocation_model' => 'getAllocationModel'
+        'allocation_model' => 'getAllocationModel',
+        'friends' => 'getFriends'
     ];
 
     /**
@@ -351,6 +357,7 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('customer_data', $data ?? [], null);
         $this->setIfExists('metadata', $data ?? [], null);
         $this->setIfExists('allocation_model', $data ?? [], null);
+        $this->setIfExists('friends', $data ?? [], null);
     }
 
     /**
@@ -902,6 +909,40 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             );
         }
         $this->container['allocation_model'] = $allocation_model;
+
+        return $this;
+    }
+
+    /**
+     * Gets friends
+     *
+     * @return \MaytesApiClient\Model\CheckoutFriends|null
+     */
+    public function getFriends()
+    {
+        return $this->container['friends'];
+    }
+
+    /**
+     * Sets friends
+     *
+     * @param \MaytesApiClient\Model\CheckoutFriends|null $friends Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it.
+     *
+     * @return self
+     */
+    public function setFriends($friends)
+    {
+        if (is_null($friends)) {
+            array_push($this->openAPINullablesSetToNull, 'friends');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('friends', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['friends'] = $friends;
 
         return $this;
     }
