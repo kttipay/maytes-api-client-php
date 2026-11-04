@@ -85,8 +85,8 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'uuid' => 'uuid',
-        'merchant_uuid' => 'uuid',
+        'uuid' => null,
+        'merchant_uuid' => null,
         'period_from' => 'date-time',
         'period_to' => 'date-time',
         'idempotency_key' => null,
@@ -98,7 +98,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'notes' => null,
         'settled_at' => 'date-time',
         'expires_at' => 'date-time',
-        'reviewed_by_user_uuid' => 'uuid',
+        'reviewed_by_user_uuid' => null,
         'reviewed_at' => 'date-time',
         'rejection_reason' => null,
         'created_at' => 'date-time',
