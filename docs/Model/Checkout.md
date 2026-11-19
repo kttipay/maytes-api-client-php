@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **checkout_uuid** | **string** |  |
 **merchant_order_id** | **string** |  |
 **status** | **string** |  |
-**transaction_ref** | **string** |  |
+**transaction_ref** | **string** | Always null. Will be removed in a future API version. |
 **checkout_url** | **string** |  |
 **merchant_expires_at** | **\DateTime** |  |
 **captured_at** | **\DateTime** |  |

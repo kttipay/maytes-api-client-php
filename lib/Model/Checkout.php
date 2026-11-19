@@ -569,7 +569,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets transaction_ref
      *
-     * @param string|null $transaction_ref transaction_ref
+     * @param string|null $transaction_ref Always null. Will be removed in a future API version.
      *
      * @return self
      */
