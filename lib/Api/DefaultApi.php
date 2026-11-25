@@ -853,7 +853,7 @@ class DefaultApi
      *
      * @throws \MaytesApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \MaytesApiClient\Model\CreateCheckoutResponse|\MaytesApiClient\Model\CreateCheckout401Response|\MaytesApiClient\Model\CreateCheckout409Response|\MaytesApiClient\Model\CreateCheckout422Response
+     * @return \MaytesApiClient\Model\CreateCheckoutResponse|\MaytesApiClient\Model\CreateCheckout401Response|\MaytesApiClient\Model\CreateCheckout403Response|\MaytesApiClient\Model\CreateCheckout409Response|\MaytesApiClient\Model\CreateCheckout422Response
      */
     public function createCheckout($create_checkout_request, string $contentType = self::contentTypes['createCheckout'][0])
     {
@@ -871,7 +871,7 @@ class DefaultApi
      *
      * @throws \MaytesApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \MaytesApiClient\Model\CreateCheckoutResponse|\MaytesApiClient\Model\CreateCheckout401Response|\MaytesApiClient\Model\CreateCheckout409Response|\MaytesApiClient\Model\CreateCheckout422Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \MaytesApiClient\Model\CreateCheckoutResponse|\MaytesApiClient\Model\CreateCheckout401Response|\MaytesApiClient\Model\CreateCheckout403Response|\MaytesApiClient\Model\CreateCheckout409Response|\MaytesApiClient\Model\CreateCheckout422Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCheckoutWithHttpInfo($create_checkout_request, string $contentType = self::contentTypes['createCheckout'][0])
     {
@@ -910,6 +910,12 @@ class DefaultApi
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\MaytesApiClient\Model\CreateCheckout401Response',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\CreateCheckout403Response',
                         $request,
                         $response,
                     );
@@ -961,6 +967,14 @@ class DefaultApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\MaytesApiClient\Model\CreateCheckout401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\CreateCheckout403Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

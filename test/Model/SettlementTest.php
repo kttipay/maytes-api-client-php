@@ -224,6 +224,15 @@ class SettlementTest extends TestCase
     }
 
     /**
+     * Test attribute "upsell"
+     */
+    public function testPropertyUpsell()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "created_at"
      */
     public function testPropertyCreatedAt()

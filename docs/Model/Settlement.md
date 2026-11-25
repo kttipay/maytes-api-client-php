@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **reviewed_by_user_uuid** | **string** |  |
 **reviewed_at** | **\DateTime** |  |
 **rejection_reason** | **string** |  |
+**upsell** | [**\MaytesApiClient\Model\SettlementUpsell**](SettlementUpsell.md) |  |
 **created_at** | **\DateTime** |  |
 **updated_at** | **\DateTime** |  |
 

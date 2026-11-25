@@ -73,6 +73,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'reviewed_by_user_uuid' => 'string',
         'reviewed_at' => '\DateTime',
         'rejection_reason' => 'string',
+        'upsell' => '\MaytesApiClient\Model\SettlementUpsell',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime'
     ];
@@ -101,6 +102,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'reviewed_by_user_uuid' => null,
         'reviewed_at' => 'date-time',
         'rejection_reason' => null,
+        'upsell' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time'
     ];
@@ -127,6 +129,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'reviewed_by_user_uuid' => true,
         'reviewed_at' => true,
         'rejection_reason' => true,
+        'upsell' => true,
         'created_at' => false,
         'updated_at' => false
     ];
@@ -233,6 +236,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'reviewed_by_user_uuid' => 'reviewed_by_user_uuid',
         'reviewed_at' => 'reviewed_at',
         'rejection_reason' => 'rejection_reason',
+        'upsell' => 'upsell',
         'created_at' => 'created_at',
         'updated_at' => 'updated_at'
     ];
@@ -259,6 +263,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'reviewed_by_user_uuid' => 'setReviewedByUserUuid',
         'reviewed_at' => 'setReviewedAt',
         'rejection_reason' => 'setRejectionReason',
+        'upsell' => 'setUpsell',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -285,6 +290,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         'reviewed_by_user_uuid' => 'getReviewedByUserUuid',
         'reviewed_at' => 'getReviewedAt',
         'rejection_reason' => 'getRejectionReason',
+        'upsell' => 'getUpsell',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -362,6 +368,7 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('reviewed_by_user_uuid', $data ?? [], null);
         $this->setIfExists('reviewed_at', $data ?? [], null);
         $this->setIfExists('rejection_reason', $data ?? [], null);
+        $this->setIfExists('upsell', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
@@ -448,6 +455,9 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['rejection_reason'] === null && !$this->isNullableSetToNull('rejection_reason')) {
             $invalidProperties[] = "'rejection_reason' is required";
+        }
+        if ($this->container['upsell'] === null && !$this->isNullableSetToNull('upsell')) {
+            $invalidProperties[] = "'upsell' is required";
         }
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
@@ -954,6 +964,40 @@ class Settlement implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['rejection_reason'] = $rejection_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets upsell
+     *
+     * @return \MaytesApiClient\Model\SettlementUpsell|null
+     */
+    public function getUpsell()
+    {
+        return $this->container['upsell'];
+    }
+
+    /**
+     * Sets upsell
+     *
+     * @param \MaytesApiClient\Model\SettlementUpsell|null $upsell upsell
+     *
+     * @return self
+     */
+    public function setUpsell($upsell)
+    {
+        if (is_null($upsell)) {
+            array_push($this->openAPINullablesSetToNull, 'upsell');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('upsell', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['upsell'] = $upsell;
 
         return $this;
     }

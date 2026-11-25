@@ -22,6 +22,7 @@ docs/Model/CheckoutFriend.md
 docs/Model/CheckoutFriendItem.md
 docs/Model/CheckoutFriends.md
 docs/Model/CreateCheckout401Response.md
+docs/Model/CreateCheckout403Response.md
 docs/Model/CreateCheckout409Response.md
 docs/Model/CreateCheckout422Response.md
 docs/Model/CreateCheckoutRequest.md
@@ -52,6 +53,7 @@ docs/Model/RefundCheckout409Response.md
 docs/Model/ServiceCustomData.md
 docs/Model/ServiceLineItem.md
 docs/Model/Settlement.md
+docs/Model/SettlementUpsell.md
 docs/Model/Tax.md
 docs/Model/TicketCustomData.md
 docs/Model/TicketLineItem.md
@@ -79,6 +81,7 @@ lib/Model/CheckoutFriend.php
 lib/Model/CheckoutFriendItem.php
 lib/Model/CheckoutFriends.php
 lib/Model/CreateCheckout401Response.php
+lib/Model/CreateCheckout403Response.php
 lib/Model/CreateCheckout409Response.php
 lib/Model/CreateCheckout422Response.php
 lib/Model/CreateCheckoutRequest.php
@@ -110,6 +113,7 @@ lib/Model/RefundCheckout409Response.php
 lib/Model/ServiceCustomData.php
 lib/Model/ServiceLineItem.php
 lib/Model/Settlement.php
+lib/Model/SettlementUpsell.php
 lib/Model/Tax.php
 lib/Model/TicketCustomData.php
 lib/Model/TicketLineItem.php
@@ -134,6 +138,7 @@ test/Model/CheckoutFriendTest.php
 test/Model/CheckoutFriendsTest.php
 test/Model/CheckoutTest.php
 test/Model/CreateCheckout401ResponseTest.php
+test/Model/CreateCheckout403ResponseTest.php
 test/Model/CreateCheckout409ResponseTest.php
 test/Model/CreateCheckout422ResponseTest.php
 test/Model/CreateCheckoutRequestTest.php
@@ -164,6 +169,7 @@ test/Model/RefundCheckout409ResponseTest.php
 test/Model/ServiceCustomDataTest.php
 test/Model/ServiceLineItemTest.php
 test/Model/SettlementTest.php
+test/Model/SettlementUpsellTest.php
 test/Model/TaxTest.php
 test/Model/TicketCustomDataTest.php
 test/Model/TicketLineItemTest.php
