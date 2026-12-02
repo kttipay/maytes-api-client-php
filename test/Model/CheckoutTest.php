@@ -125,6 +125,15 @@ class CheckoutTest extends TestCase
     }
 
     /**
+     * Test attribute "refund_url"
+     */
+    public function testPropertyRefundUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "merchant_expires_at"
      */
     public function testPropertyMerchantExpiresAt()

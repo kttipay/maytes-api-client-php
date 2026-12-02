@@ -86,7 +86,7 @@ class CheckoutFriend implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'name' => false,
-        'mobile' => false,
+        'mobile' => true,
         'email' => true,
         'amount' => false,
         'items' => false
@@ -313,15 +313,8 @@ class CheckoutFriend implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
 
-        if ($this->container['mobile'] === null) {
-            $invalidProperties[] = "'mobile' can't be null";
-        }
-        if ((mb_strlen($this->container['mobile']) > 20)) {
-            $invalidProperties[] = "invalid value for 'mobile', the character length must be smaller than or equal to 20.";
-        }
-
-        if ((mb_strlen($this->container['mobile']) < 3)) {
-            $invalidProperties[] = "invalid value for 'mobile', the character length must be bigger than or equal to 3.";
+        if (!is_null($this->container['mobile']) && (mb_strlen($this->container['mobile']) > 100)) {
+            $invalidProperties[] = "invalid value for 'mobile', the character length must be smaller than or equal to 100.";
         }
 
         if (!is_null($this->container['email']) && !preg_match("/^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$/", $this->container['email'])) {
@@ -388,7 +381,7 @@ class CheckoutFriend implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets mobile
      *
-     * @return string
+     * @return string|null
      */
     public function getMobile()
     {
@@ -398,20 +391,24 @@ class CheckoutFriend implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets mobile
      *
-     * @param string $mobile E.164, e.g. +61412345678
+     * @param string|null $mobile Best as E.164, e.g. +61412345678. A national number of your own country is fine. It only pre-fills the customer’s screen, so it is never a reason to refuse the checkout. Leave it out when you only know the name.
      *
      * @return self
      */
     public function setMobile($mobile)
     {
         if (is_null($mobile)) {
-            throw new \InvalidArgumentException('non-nullable mobile cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'mobile');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('mobile', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($mobile) > 20)) {
-            throw new \InvalidArgumentException('invalid length for $mobile when calling CheckoutFriend., must be smaller than or equal to 20.');
-        }
-        if ((mb_strlen($mobile) < 3)) {
-            throw new \InvalidArgumentException('invalid length for $mobile when calling CheckoutFriend., must be bigger than or equal to 3.');
+        if (!is_null($mobile) && (mb_strlen($mobile) > 100)) {
+            throw new \InvalidArgumentException('invalid length for $mobile when calling CheckoutFriend., must be smaller than or equal to 100.');
         }
 
         $this->container['mobile'] = $mobile;

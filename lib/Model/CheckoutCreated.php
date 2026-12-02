@@ -60,6 +60,7 @@ class CheckoutCreated implements ModelInterface, ArrayAccess, \JsonSerializable
         'checkout_uuid' => 'string',
         'status' => 'string',
         'checkout_url' => 'string',
+        'refund_url' => 'string',
         'expires_at' => '\DateTime'
     ];
 
@@ -74,6 +75,7 @@ class CheckoutCreated implements ModelInterface, ArrayAccess, \JsonSerializable
         'checkout_uuid' => null,
         'status' => null,
         'checkout_url' => null,
+        'refund_url' => null,
         'expires_at' => 'date-time'
     ];
 
@@ -86,6 +88,7 @@ class CheckoutCreated implements ModelInterface, ArrayAccess, \JsonSerializable
         'checkout_uuid' => false,
         'status' => false,
         'checkout_url' => false,
+        'refund_url' => false,
         'expires_at' => true
     ];
 
@@ -178,6 +181,7 @@ class CheckoutCreated implements ModelInterface, ArrayAccess, \JsonSerializable
         'checkout_uuid' => 'checkout_uuid',
         'status' => 'status',
         'checkout_url' => 'checkout_url',
+        'refund_url' => 'refund_url',
         'expires_at' => 'expires_at'
     ];
 
@@ -190,6 +194,7 @@ class CheckoutCreated implements ModelInterface, ArrayAccess, \JsonSerializable
         'checkout_uuid' => 'setCheckoutUuid',
         'status' => 'setStatus',
         'checkout_url' => 'setCheckoutUrl',
+        'refund_url' => 'setRefundUrl',
         'expires_at' => 'setExpiresAt'
     ];
 
@@ -202,6 +207,7 @@ class CheckoutCreated implements ModelInterface, ArrayAccess, \JsonSerializable
         'checkout_uuid' => 'getCheckoutUuid',
         'status' => 'getStatus',
         'checkout_url' => 'getCheckoutUrl',
+        'refund_url' => 'getRefundUrl',
         'expires_at' => 'getExpiresAt'
     ];
 
@@ -265,6 +271,7 @@ class CheckoutCreated implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('checkout_uuid', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('checkout_url', $data ?? [], null);
+        $this->setIfExists('refund_url', $data ?? [], null);
         $this->setIfExists('expires_at', $data ?? [], null);
     }
 
@@ -303,6 +310,9 @@ class CheckoutCreated implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['checkout_url'] === null) {
             $invalidProperties[] = "'checkout_url' can't be null";
+        }
+        if ($this->container['refund_url'] === null) {
+            $invalidProperties[] = "'refund_url' can't be null";
         }
         if ($this->container['expires_at'] === null && !$this->isNullableSetToNull('expires_at')) {
             $invalidProperties[] = "'expires_at' is required";
@@ -399,6 +409,33 @@ class CheckoutCreated implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable checkout_url cannot be null');
         }
         $this->container['checkout_url'] = $checkout_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets refund_url
+     *
+     * @return string
+     */
+    public function getRefundUrl()
+    {
+        return $this->container['refund_url'];
+    }
+
+    /**
+     * Sets refund_url
+     *
+     * @param string $refund_url The Maytes refund screen for this checkout, for a popup in your own dashboard. Add `?refund=full` or `?refund=partial` to open on that step. Your staff sign in to the portal.
+     *
+     * @return self
+     */
+    public function setRefundUrl($refund_url)
+    {
+        if (is_null($refund_url)) {
+            throw new \InvalidArgumentException('non-nullable refund_url cannot be null');
+        }
+        $this->container['refund_url'] = $refund_url;
 
         return $this;
     }

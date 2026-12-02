@@ -62,6 +62,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => 'string',
         'transaction_ref' => 'string',
         'checkout_url' => 'string',
+        'refund_url' => 'string',
         'merchant_expires_at' => '\DateTime',
         'captured_at' => '\DateTime',
         'return_url' => 'string',
@@ -89,6 +90,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => null,
         'transaction_ref' => null,
         'checkout_url' => null,
+        'refund_url' => null,
         'merchant_expires_at' => 'date-time',
         'captured_at' => 'date-time',
         'return_url' => null,
@@ -114,6 +116,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => false,
         'transaction_ref' => true,
         'checkout_url' => false,
+        'refund_url' => false,
         'merchant_expires_at' => true,
         'captured_at' => true,
         'return_url' => true,
@@ -219,6 +222,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => 'status',
         'transaction_ref' => 'transaction_ref',
         'checkout_url' => 'checkout_url',
+        'refund_url' => 'refund_url',
         'merchant_expires_at' => 'merchant_expires_at',
         'captured_at' => 'captured_at',
         'return_url' => 'return_url',
@@ -244,6 +248,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => 'setStatus',
         'transaction_ref' => 'setTransactionRef',
         'checkout_url' => 'setCheckoutUrl',
+        'refund_url' => 'setRefundUrl',
         'merchant_expires_at' => 'setMerchantExpiresAt',
         'captured_at' => 'setCapturedAt',
         'return_url' => 'setReturnUrl',
@@ -269,6 +274,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'status' => 'getStatus',
         'transaction_ref' => 'getTransactionRef',
         'checkout_url' => 'getCheckoutUrl',
+        'refund_url' => 'getRefundUrl',
         'merchant_expires_at' => 'getMerchantExpiresAt',
         'captured_at' => 'getCapturedAt',
         'return_url' => 'getReturnUrl',
@@ -345,6 +351,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('transaction_ref', $data ?? [], null);
         $this->setIfExists('checkout_url', $data ?? [], null);
+        $this->setIfExists('refund_url', $data ?? [], null);
         $this->setIfExists('merchant_expires_at', $data ?? [], null);
         $this->setIfExists('captured_at', $data ?? [], null);
         $this->setIfExists('return_url', $data ?? [], null);
@@ -400,6 +407,9 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['checkout_url'] === null) {
             $invalidProperties[] = "'checkout_url' can't be null";
+        }
+        if ($this->container['refund_url'] === null) {
+            $invalidProperties[] = "'refund_url' can't be null";
         }
         if ($this->container['merchant_expires_at'] === null && !$this->isNullableSetToNull('merchant_expires_at')) {
             $invalidProperties[] = "'merchant_expires_at' is required";
@@ -613,6 +623,33 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable checkout_url cannot be null');
         }
         $this->container['checkout_url'] = $checkout_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets refund_url
+     *
+     * @return string
+     */
+    public function getRefundUrl()
+    {
+        return $this->container['refund_url'];
+    }
+
+    /**
+     * Sets refund_url
+     *
+     * @param string $refund_url The Maytes refund screen for this checkout, for a popup in your own dashboard. Add `?refund=full` or `?refund=partial` to open on that step. Your staff sign in to the portal.
+     *
+     * @return self
+     */
+    public function setRefundUrl($refund_url)
+    {
+        if (is_null($refund_url)) {
+            throw new \InvalidArgumentException('non-nullable refund_url cannot be null');
+        }
+        $this->container['refund_url'] = $refund_url;
 
         return $this;
     }
