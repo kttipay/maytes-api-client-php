@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **customer_data** | [**\MaytesApiClient\Model\CustomerData**](CustomerData.md) |  | [optional]
 **metadata** | **array<string,mixed>** |  | [optional]
 **allocation_model** | **string** |  | [optional]
-**site_reference** | **string** | Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account. | [optional]
+**site_reference** | **string** | Your own reference of the site this checkout is for, when you sell for several sites, exactly as set up with Maytes (case-sensitive). Get checkout returns that site. Sites must be turned on for your account. | [optional]
 **friends** | [**\MaytesApiClient\Model\CheckoutFriends**](CheckoutFriends.md) | Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

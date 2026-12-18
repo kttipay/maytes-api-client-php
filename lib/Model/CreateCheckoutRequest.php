@@ -937,7 +937,7 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets site_reference
      *
-     * @param string|null $site_reference Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.
+     * @param string|null $site_reference Your own reference of the site this checkout is for, when you sell for several sites, exactly as set up with Maytes (case-sensitive). Get checkout returns that site. Sites must be turned on for your account.
      *
      * @return self
      */
