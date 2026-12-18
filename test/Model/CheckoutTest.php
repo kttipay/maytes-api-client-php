@@ -188,6 +188,15 @@ class CheckoutTest extends TestCase
     }
 
     /**
+     * Test attribute "site"
+     */
+    public function testPropertySite()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "service_fee"
      */
     public function testPropertyServiceFee()

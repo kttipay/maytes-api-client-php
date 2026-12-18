@@ -250,6 +250,9 @@ class CreateCheckout422Response implements ModelInterface, ArrayAccess, \JsonSer
     public const CODE_INVALID_FRIENDS = 'invalid_friends';
     public const CODE_AMOUNT_BELOW_MINIMUM = 'amount_below_minimum';
     public const CODE_INVALID_AMOUNT_ARITHMETIC = 'invalid_amount_arithmetic';
+    public const CODE_SITE_NOT_FOUND = 'site_not_found';
+    public const CODE_SITE_ARCHIVED = 'site_archived';
+    public const CODE_SITE_REQUIRED = 'site_required';
     public const CODE_CURRENCY_NOT_SUPPORTED = 'currency_not_supported';
     public const CODE_MERCHANT_CURRENCY_MISMATCH = 'merchant_currency_mismatch';
     public const CODE_MERCHANT_NOT_CONFIGURED = 'merchant_not_configured';
@@ -266,6 +269,9 @@ class CreateCheckout422Response implements ModelInterface, ArrayAccess, \JsonSer
             self::CODE_INVALID_FRIENDS,
             self::CODE_AMOUNT_BELOW_MINIMUM,
             self::CODE_INVALID_AMOUNT_ARITHMETIC,
+            self::CODE_SITE_NOT_FOUND,
+            self::CODE_SITE_ARCHIVED,
+            self::CODE_SITE_REQUIRED,
             self::CODE_CURRENCY_NOT_SUPPORTED,
             self::CODE_MERCHANT_CURRENCY_MISMATCH,
             self::CODE_MERCHANT_NOT_CONFIGURED,

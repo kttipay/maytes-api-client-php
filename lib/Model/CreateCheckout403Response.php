@@ -247,6 +247,7 @@ class CreateCheckout403Response implements ModelInterface, ArrayAccess, \JsonSer
     }
 
     public const CODE_API_CHECKOUTS_DISABLED = 'api_checkouts_disabled';
+    public const CODE_SITES_NOT_ENABLED = 'sites_not_enabled';
 
     /**
      * Gets allowable values of the enum
@@ -257,6 +258,7 @@ class CreateCheckout403Response implements ModelInterface, ArrayAccess, \JsonSer
     {
         return [
             self::CODE_API_CHECKOUTS_DISABLED,
+            self::CODE_SITES_NOT_ENABLED,
         ];
     }
 

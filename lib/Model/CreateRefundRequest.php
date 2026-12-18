@@ -355,7 +355,7 @@ class CreateRefundRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets merchant_refund_ref
      *
-     * @param string $merchant_refund_ref Idempotency key scoped to the merchant. Repeating the same value returns the existing refund.
+     * @param string $merchant_refund_ref Your own tag for this refund, sent back in the refund webhooks. Not an idempotency key.
      *
      * @return self
      */

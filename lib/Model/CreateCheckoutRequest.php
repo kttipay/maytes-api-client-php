@@ -71,6 +71,7 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'customer_data' => '\MaytesApiClient\Model\CustomerData',
         'metadata' => 'array<string,mixed>',
         'allocation_model' => 'string',
+        'site_reference' => 'string',
         'friends' => '\MaytesApiClient\Model\CheckoutFriends'
     ];
 
@@ -96,6 +97,7 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'customer_data' => null,
         'metadata' => null,
         'allocation_model' => null,
+        'site_reference' => null,
         'friends' => null
     ];
 
@@ -119,6 +121,7 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'customer_data' => true,
         'metadata' => true,
         'allocation_model' => true,
+        'site_reference' => true,
         'friends' => true
     ];
 
@@ -222,6 +225,7 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'customer_data' => 'customer_data',
         'metadata' => 'metadata',
         'allocation_model' => 'allocation_model',
+        'site_reference' => 'site_reference',
         'friends' => 'friends'
     ];
 
@@ -245,6 +249,7 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'customer_data' => 'setCustomerData',
         'metadata' => 'setMetadata',
         'allocation_model' => 'setAllocationModel',
+        'site_reference' => 'setSiteReference',
         'friends' => 'setFriends'
     ];
 
@@ -268,6 +273,7 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'customer_data' => 'getCustomerData',
         'metadata' => 'getMetadata',
         'allocation_model' => 'getAllocationModel',
+        'site_reference' => 'getSiteReference',
         'friends' => 'getFriends'
     ];
 
@@ -357,6 +363,7 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('customer_data', $data ?? [], null);
         $this->setIfExists('metadata', $data ?? [], null);
         $this->setIfExists('allocation_model', $data ?? [], null);
+        $this->setIfExists('site_reference', $data ?? [], null);
         $this->setIfExists('friends', $data ?? [], null);
     }
 
@@ -425,6 +432,10 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
                 $this->container['allocation_model'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['site_reference']) && (mb_strlen($this->container['site_reference']) < 1)) {
+            $invalidProperties[] = "invalid value for 'site_reference', the character length must be bigger than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -909,6 +920,45 @@ class CreateCheckoutRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             );
         }
         $this->container['allocation_model'] = $allocation_model;
+
+        return $this;
+    }
+
+    /**
+     * Gets site_reference
+     *
+     * @return string|null
+     */
+    public function getSiteReference()
+    {
+        return $this->container['site_reference'];
+    }
+
+    /**
+     * Sets site_reference
+     *
+     * @param string|null $site_reference Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.
+     *
+     * @return self
+     */
+    public function setSiteReference($site_reference)
+    {
+        if (is_null($site_reference)) {
+            array_push($this->openAPINullablesSetToNull, 'site_reference');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('site_reference', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($site_reference) && (mb_strlen($site_reference) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $site_reference when calling CreateCheckoutRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['site_reference'] = $site_reference;
 
         return $this;
     }

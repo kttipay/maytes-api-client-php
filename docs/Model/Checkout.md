@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **cancel_url** | **string** |  |
 **amount** | **int** |  |
 **currency** | **string** |  |
+**site** | [**\MaytesApiClient\Model\CheckoutSite**](CheckoutSite.md) | The site this checkout is for, or null when it names none. |
 **service_fee** | [**\MaytesApiClient\Model\Fee**](Fee.md) |  |
 **refunded_amount** | **int** |  |
 **remaining_amount** | **int** |  |

@@ -95,10 +95,19 @@ class DefaultApi
         'getSettlement' => [
             'application/json',
         ],
+        'listCheckoutPayments' => [
+            'application/json',
+        ],
+        'listCheckoutRefunds' => [
+            'application/json',
+        ],
         'listSettlements' => [
             'application/json',
         ],
         'refundCheckout' => [
+            'application/json',
+        ],
+        'refundCheckoutPayment' => [
             'application/json',
         ],
     ];
@@ -2315,6 +2324,606 @@ class DefaultApi
     }
 
     /**
+     * Operation listCheckoutPayments
+     *
+     * List a checkout&#39;s payments
+     *
+     * @param  string $checkout_uuid checkout_uuid (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listCheckoutPayments'] to see the possible values for this operation
+     *
+     * @throws \MaytesApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \MaytesApiClient\Model\ListCheckoutPaymentsResponse|\MaytesApiClient\Model\CreateCheckout401Response|\MaytesApiClient\Model\GetCheckout404Response
+     */
+    public function listCheckoutPayments($checkout_uuid, string $contentType = self::contentTypes['listCheckoutPayments'][0])
+    {
+        list($response) = $this->listCheckoutPaymentsWithHttpInfo($checkout_uuid, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listCheckoutPaymentsWithHttpInfo
+     *
+     * List a checkout&#39;s payments
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listCheckoutPayments'] to see the possible values for this operation
+     *
+     * @throws \MaytesApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \MaytesApiClient\Model\ListCheckoutPaymentsResponse|\MaytesApiClient\Model\CreateCheckout401Response|\MaytesApiClient\Model\GetCheckout404Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listCheckoutPaymentsWithHttpInfo($checkout_uuid, string $contentType = self::contentTypes['listCheckoutPayments'][0])
+    {
+        $request = $this->listCheckoutPaymentsRequest($checkout_uuid, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\ListCheckoutPaymentsResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\CreateCheckout401Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\GetCheckout404Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\MaytesApiClient\Model\ListCheckoutPaymentsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\ListCheckoutPaymentsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\CreateCheckout401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\GetCheckout404Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listCheckoutPaymentsAsync
+     *
+     * List a checkout&#39;s payments
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listCheckoutPayments'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listCheckoutPaymentsAsync($checkout_uuid, string $contentType = self::contentTypes['listCheckoutPayments'][0])
+    {
+        return $this->listCheckoutPaymentsAsyncWithHttpInfo($checkout_uuid, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listCheckoutPaymentsAsyncWithHttpInfo
+     *
+     * List a checkout&#39;s payments
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listCheckoutPayments'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listCheckoutPaymentsAsyncWithHttpInfo($checkout_uuid, string $contentType = self::contentTypes['listCheckoutPayments'][0])
+    {
+        $returnType = '\MaytesApiClient\Model\ListCheckoutPaymentsResponse';
+        $request = $this->listCheckoutPaymentsRequest($checkout_uuid, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listCheckoutPayments'
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listCheckoutPayments'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listCheckoutPaymentsRequest($checkout_uuid, string $contentType = self::contentTypes['listCheckoutPayments'][0])
+    {
+
+        // verify the required parameter 'checkout_uuid' is set
+        if ($checkout_uuid === null || (is_array($checkout_uuid) && count($checkout_uuid) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $checkout_uuid when calling listCheckoutPayments'
+            );
+        }
+
+
+        $resourcePath = '/api/merchant/v1/checkouts/{checkoutUuid}/payments';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($checkout_uuid !== null) {
+            $resourcePath = str_replace(
+                '{checkoutUuid}',
+                ObjectSerializer::toPathValue($checkout_uuid),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listCheckoutRefunds
+     *
+     * List a checkout&#39;s refunds
+     *
+     * @param  string $checkout_uuid checkout_uuid (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listCheckoutRefunds'] to see the possible values for this operation
+     *
+     * @throws \MaytesApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \MaytesApiClient\Model\ListCheckoutRefundsResponse|\MaytesApiClient\Model\CreateCheckout401Response|\MaytesApiClient\Model\GetCheckout404Response
+     */
+    public function listCheckoutRefunds($checkout_uuid, string $contentType = self::contentTypes['listCheckoutRefunds'][0])
+    {
+        list($response) = $this->listCheckoutRefundsWithHttpInfo($checkout_uuid, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listCheckoutRefundsWithHttpInfo
+     *
+     * List a checkout&#39;s refunds
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listCheckoutRefunds'] to see the possible values for this operation
+     *
+     * @throws \MaytesApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \MaytesApiClient\Model\ListCheckoutRefundsResponse|\MaytesApiClient\Model\CreateCheckout401Response|\MaytesApiClient\Model\GetCheckout404Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listCheckoutRefundsWithHttpInfo($checkout_uuid, string $contentType = self::contentTypes['listCheckoutRefunds'][0])
+    {
+        $request = $this->listCheckoutRefundsRequest($checkout_uuid, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\ListCheckoutRefundsResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\CreateCheckout401Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\GetCheckout404Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\MaytesApiClient\Model\ListCheckoutRefundsResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\ListCheckoutRefundsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\CreateCheckout401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\GetCheckout404Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listCheckoutRefundsAsync
+     *
+     * List a checkout&#39;s refunds
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listCheckoutRefunds'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listCheckoutRefundsAsync($checkout_uuid, string $contentType = self::contentTypes['listCheckoutRefunds'][0])
+    {
+        return $this->listCheckoutRefundsAsyncWithHttpInfo($checkout_uuid, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listCheckoutRefundsAsyncWithHttpInfo
+     *
+     * List a checkout&#39;s refunds
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listCheckoutRefunds'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listCheckoutRefundsAsyncWithHttpInfo($checkout_uuid, string $contentType = self::contentTypes['listCheckoutRefunds'][0])
+    {
+        $returnType = '\MaytesApiClient\Model\ListCheckoutRefundsResponse';
+        $request = $this->listCheckoutRefundsRequest($checkout_uuid, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listCheckoutRefunds'
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listCheckoutRefunds'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listCheckoutRefundsRequest($checkout_uuid, string $contentType = self::contentTypes['listCheckoutRefunds'][0])
+    {
+
+        // verify the required parameter 'checkout_uuid' is set
+        if ($checkout_uuid === null || (is_array($checkout_uuid) && count($checkout_uuid) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $checkout_uuid when calling listCheckoutRefunds'
+            );
+        }
+
+
+        $resourcePath = '/api/merchant/v1/checkouts/{checkoutUuid}/refunds';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($checkout_uuid !== null) {
+            $resourcePath = str_replace(
+                '{checkoutUuid}',
+                ObjectSerializer::toPathValue($checkout_uuid),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listSettlements
      *
      * List settlements for this merchant
@@ -2907,6 +3516,373 @@ class DefaultApi
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($create_refund_request));
             } else {
                 $httpBody = $create_refund_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation refundCheckoutPayment
+     *
+     * Refund one payment of a checkout
+     *
+     * @param  string $checkout_uuid checkout_uuid (required)
+     * @param  string $payment_uuid payment_uuid (required)
+     * @param  \MaytesApiClient\Model\RefundCheckoutPaymentRequest $refund_checkout_payment_request refund_checkout_payment_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refundCheckoutPayment'] to see the possible values for this operation
+     *
+     * @throws \MaytesApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \MaytesApiClient\Model\RefundCheckoutPaymentResponse|\MaytesApiClient\Model\CreateCheckout401Response|\MaytesApiClient\Model\RefundCheckoutPayment404Response|\MaytesApiClient\Model\RefundCheckout409Response|\MaytesApiClient\Model\RefundCheckoutPayment422Response
+     */
+    public function refundCheckoutPayment($checkout_uuid, $payment_uuid, $refund_checkout_payment_request, string $contentType = self::contentTypes['refundCheckoutPayment'][0])
+    {
+        list($response) = $this->refundCheckoutPaymentWithHttpInfo($checkout_uuid, $payment_uuid, $refund_checkout_payment_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation refundCheckoutPaymentWithHttpInfo
+     *
+     * Refund one payment of a checkout
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $payment_uuid (required)
+     * @param  \MaytesApiClient\Model\RefundCheckoutPaymentRequest $refund_checkout_payment_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refundCheckoutPayment'] to see the possible values for this operation
+     *
+     * @throws \MaytesApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \MaytesApiClient\Model\RefundCheckoutPaymentResponse|\MaytesApiClient\Model\CreateCheckout401Response|\MaytesApiClient\Model\RefundCheckoutPayment404Response|\MaytesApiClient\Model\RefundCheckout409Response|\MaytesApiClient\Model\RefundCheckoutPayment422Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function refundCheckoutPaymentWithHttpInfo($checkout_uuid, $payment_uuid, $refund_checkout_payment_request, string $contentType = self::contentTypes['refundCheckoutPayment'][0])
+    {
+        $request = $this->refundCheckoutPaymentRequest($checkout_uuid, $payment_uuid, $refund_checkout_payment_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\RefundCheckoutPaymentResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\CreateCheckout401Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\RefundCheckoutPayment404Response',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\RefundCheckout409Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\MaytesApiClient\Model\RefundCheckoutPayment422Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\MaytesApiClient\Model\RefundCheckoutPaymentResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\RefundCheckoutPaymentResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\CreateCheckout401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\RefundCheckoutPayment404Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\RefundCheckout409Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\MaytesApiClient\Model\RefundCheckoutPayment422Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation refundCheckoutPaymentAsync
+     *
+     * Refund one payment of a checkout
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $payment_uuid (required)
+     * @param  \MaytesApiClient\Model\RefundCheckoutPaymentRequest $refund_checkout_payment_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refundCheckoutPayment'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function refundCheckoutPaymentAsync($checkout_uuid, $payment_uuid, $refund_checkout_payment_request, string $contentType = self::contentTypes['refundCheckoutPayment'][0])
+    {
+        return $this->refundCheckoutPaymentAsyncWithHttpInfo($checkout_uuid, $payment_uuid, $refund_checkout_payment_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation refundCheckoutPaymentAsyncWithHttpInfo
+     *
+     * Refund one payment of a checkout
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $payment_uuid (required)
+     * @param  \MaytesApiClient\Model\RefundCheckoutPaymentRequest $refund_checkout_payment_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refundCheckoutPayment'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function refundCheckoutPaymentAsyncWithHttpInfo($checkout_uuid, $payment_uuid, $refund_checkout_payment_request, string $contentType = self::contentTypes['refundCheckoutPayment'][0])
+    {
+        $returnType = '\MaytesApiClient\Model\RefundCheckoutPaymentResponse';
+        $request = $this->refundCheckoutPaymentRequest($checkout_uuid, $payment_uuid, $refund_checkout_payment_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'refundCheckoutPayment'
+     *
+     * @param  string $checkout_uuid (required)
+     * @param  string $payment_uuid (required)
+     * @param  \MaytesApiClient\Model\RefundCheckoutPaymentRequest $refund_checkout_payment_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refundCheckoutPayment'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function refundCheckoutPaymentRequest($checkout_uuid, $payment_uuid, $refund_checkout_payment_request, string $contentType = self::contentTypes['refundCheckoutPayment'][0])
+    {
+
+        // verify the required parameter 'checkout_uuid' is set
+        if ($checkout_uuid === null || (is_array($checkout_uuid) && count($checkout_uuid) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $checkout_uuid when calling refundCheckoutPayment'
+            );
+        }
+
+        // verify the required parameter 'payment_uuid' is set
+        if ($payment_uuid === null || (is_array($payment_uuid) && count($payment_uuid) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $payment_uuid when calling refundCheckoutPayment'
+            );
+        }
+
+        // verify the required parameter 'refund_checkout_payment_request' is set
+        if ($refund_checkout_payment_request === null || (is_array($refund_checkout_payment_request) && count($refund_checkout_payment_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $refund_checkout_payment_request when calling refundCheckoutPayment'
+            );
+        }
+
+
+        $resourcePath = '/api/merchant/v1/checkouts/{checkoutUuid}/payments/{paymentUuid}/refunds';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($checkout_uuid !== null) {
+            $resourcePath = str_replace(
+                '{checkoutUuid}',
+                ObjectSerializer::toPathValue($checkout_uuid),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($payment_uuid !== null) {
+            $resourcePath = str_replace(
+                '{paymentUuid}',
+                ObjectSerializer::toPathValue($payment_uuid),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($refund_checkout_payment_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($refund_checkout_payment_request));
+            } else {
+                $httpBody = $refund_checkout_payment_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

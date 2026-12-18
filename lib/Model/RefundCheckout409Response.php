@@ -247,6 +247,7 @@ class RefundCheckout409Response implements ModelInterface, ArrayAccess, \JsonSer
     }
 
     public const CODE_NOT_REFUNDABLE = 'not_refundable';
+    public const CODE_REFUND_IN_PROGRESS = 'refund_in_progress';
     public const CODE_PAYMENT_HAS_CHARGEBACK = 'payment_has_chargeback';
 
     /**
@@ -258,6 +259,7 @@ class RefundCheckout409Response implements ModelInterface, ArrayAccess, \JsonSer
     {
         return [
             self::CODE_NOT_REFUNDABLE,
+            self::CODE_REFUND_IN_PROGRESS,
             self::CODE_PAYMENT_HAS_CHARGEBACK,
         ];
     }

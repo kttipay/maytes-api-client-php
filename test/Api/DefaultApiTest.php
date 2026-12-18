@@ -156,6 +156,30 @@ class DefaultApiTest extends TestCase
     }
 
     /**
+     * Test case for listCheckoutPayments
+     *
+     * List a checkout's payments.
+     *
+     */
+    public function testListCheckoutPayments()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for listCheckoutRefunds
+     *
+     * List a checkout's refunds.
+     *
+     */
+    public function testListCheckoutRefunds()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listSettlements
      *
      * List settlements for this merchant.
@@ -174,6 +198,18 @@ class DefaultApiTest extends TestCase
      *
      */
     public function testRefundCheckout()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for refundCheckoutPayment
+     *
+     * Refund one payment of a checkout.
+     *
+     */
+    public function testRefundCheckoutPayment()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

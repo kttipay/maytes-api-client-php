@@ -206,6 +206,15 @@ class CreateCheckoutRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "site_reference"
+     */
+    public function testPropertySiteReference()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "friends"
      */
     public function testPropertyFriends()

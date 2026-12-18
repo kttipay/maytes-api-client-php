@@ -69,6 +69,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancel_url' => 'string',
         'amount' => 'int',
         'currency' => 'string',
+        'site' => '\MaytesApiClient\Model\CheckoutSite',
         'service_fee' => '\MaytesApiClient\Model\Fee',
         'refunded_amount' => 'int',
         'remaining_amount' => 'int',
@@ -97,6 +98,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancel_url' => null,
         'amount' => null,
         'currency' => null,
+        'site' => null,
         'service_fee' => null,
         'refunded_amount' => null,
         'remaining_amount' => null,
@@ -123,6 +125,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancel_url' => true,
         'amount' => false,
         'currency' => false,
+        'site' => true,
         'service_fee' => false,
         'refunded_amount' => false,
         'remaining_amount' => false,
@@ -229,6 +232,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancel_url' => 'cancel_url',
         'amount' => 'amount',
         'currency' => 'currency',
+        'site' => 'site',
         'service_fee' => 'service_fee',
         'refunded_amount' => 'refunded_amount',
         'remaining_amount' => 'remaining_amount',
@@ -255,6 +259,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancel_url' => 'setCancelUrl',
         'amount' => 'setAmount',
         'currency' => 'setCurrency',
+        'site' => 'setSite',
         'service_fee' => 'setServiceFee',
         'refunded_amount' => 'setRefundedAmount',
         'remaining_amount' => 'setRemainingAmount',
@@ -281,6 +286,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancel_url' => 'getCancelUrl',
         'amount' => 'getAmount',
         'currency' => 'getCurrency',
+        'site' => 'getSite',
         'service_fee' => 'getServiceFee',
         'refunded_amount' => 'getRefundedAmount',
         'remaining_amount' => 'getRemainingAmount',
@@ -358,6 +364,7 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('cancel_url', $data ?? [], null);
         $this->setIfExists('amount', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
+        $this->setIfExists('site', $data ?? [], null);
         $this->setIfExists('service_fee', $data ?? [], null);
         $this->setIfExists('refunded_amount', $data ?? [], null);
         $this->setIfExists('remaining_amount', $data ?? [], null);
@@ -428,6 +435,9 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['currency'] === null) {
             $invalidProperties[] = "'currency' can't be null";
+        }
+        if ($this->container['site'] === null && !$this->isNullableSetToNull('site')) {
+            $invalidProperties[] = "'site' is required";
         }
         if ($this->container['service_fee'] === null) {
             $invalidProperties[] = "'service_fee' can't be null";
@@ -840,6 +850,40 @@ class Checkout implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable currency cannot be null');
         }
         $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets site
+     *
+     * @return \MaytesApiClient\Model\CheckoutSite|null
+     */
+    public function getSite()
+    {
+        return $this->container['site'];
+    }
+
+    /**
+     * Sets site
+     *
+     * @param \MaytesApiClient\Model\CheckoutSite|null $site The site this checkout is for, or null when it names none.
+     *
+     * @return self
+     */
+    public function setSite($site)
+    {
+        if (is_null($site)) {
+            array_push($this->openAPINullablesSetToNull, 'site');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('site', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['site'] = $site;
 
         return $this;
     }
